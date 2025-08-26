@@ -30,3 +30,13 @@
 .\objects\dht11.o: .\Library\stm32f10x_wwdg.h
 .\objects\dht11.o: .\Library\misc.h
 .\objects\dht11.o: HardWare\delay.h
+.\objects\dht11.o: .\freertos\inc\FreeRTOS.h
+.\objects\dht11.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\dht11.o: .\freertos\FreeRTOSConfig.h
+.\objects\dht11.o: .\freertos\inc\projdefs.h
+.\objects\dht11.o: .\freertos\inc\portable.h
+.\objects\dht11.o: .\freertos\inc\deprecated_definitions.h
+.\objects\dht11.o: .\freertos\port\portmacro.h
+.\objects\dht11.o: .\freertos\inc\mpu_wrappers.h
+.\objects\dht11.o: .\freertos\inc\task.h
+.\objects\dht11.o: .\freertos\inc\list.h

@@ -135,6 +135,7 @@ uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len)
         data[i] = MyI2C_ReceiveByte();
         MyI2C_SendAck(i != len - 1 ? 0 : 1);
     }
+    MyI2C_Stop();
     return 1;
 }
 uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)

@@ -41,7 +41,7 @@ void delay_us(uint32_t nus)
 	// SysTick->CTRL = SysTick_CTRL_ENABLE_Msk; // 关闭定时器
 	// SysTick->VAL = 0x00;
 
-	// RCC->APB1ENR |= 1 << 2;
+	 RCC->APB1ENR |= 1 << 2;
 
 	TIM5->CNT = nus - 1;	  // 向计数器装要递减的数，减到0后会触发定时器的TIM_FLAG_UpDate标志位
 	TIM5->CR1 |= TIM_CR1_CEN; // 使能计数器， 计数器开始递减

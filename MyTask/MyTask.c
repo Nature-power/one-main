@@ -16,7 +16,7 @@ void start_task(void *pvParameters)
     xSemaphoreGive(xSemaphore_MyI2C);
 
     xTaskCreate(ReadLuxTask, "ReadLuxTask", STK_SIZE, NULL, MID_PRIORITY, &ReadLuxTask_Handle);
-    xTaskCreate(DHT11Task, "DHT11Task", STK_SIZE, NULL, HIGH_PRIORITY, &ReadTempAndHumTask_Handle);
+    xTaskCreate(ReadTemAndHumTask, "ReadTemAndHumTask", STK_SIZE, NULL, HIGH_PRIORITY, &ReadTempAndHumTask_Handle);
     xTaskCreate(GetMessege, "GetMessege", STK_SIZE, NULL, MID_PRIORITY, NULL);
     xTaskCreate(SendMessege, "SendMessege", STK_SIZE, NULL, MID_PRIORITY, NULL);
     vTaskDelete(StartTask_Handle);    
@@ -34,7 +34,7 @@ void ReadTemAndHumTask(void *pvParameters)
     while (1)
     {
         DHT11_Rec_Data();
-        data=rec_data;
+        data=(float *)rec_data;
         // USART1_Send(rec_data, 4);
         xQueueSend(xQueue_TempAndHum, data, portMAX_DELAY);
         vTaskDelay(500);
@@ -49,12 +49,14 @@ void ReadLuxTask(void *pvParameters)
     uint8_t Buff[2];
     uint16_t data;
     // 发送测量指令并读取
-    uint8_t command = BH1750_ORDER_MEASUREMENT;
+    uint8_t power=BH1750_ORDER_POWER;
+    uint8_t measurement = BH1750_ORDER_MEASUREMENT;
     while (1)
     {
         // 通过xSemaphore_MyI2C信号避免冲突
         xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
-        MyI2C_Write(BH1750_ADDRESS, &command, 1);
+        MyI2C_Write(BH1750_ADDRESS, &power, 1);
+        MyI2C_Write(BH1750_ADDRESS, &measurement, 1);
         xSemaphoreGive(xSemaphore_MyI2C);
         vTaskDelay(19);
         // delay_ms(19);
@@ -68,7 +70,7 @@ void ReadLuxTask(void *pvParameters)
         data |= Buff[1];
         lux_value = data * BH1750_RESOLUTION / 1.2;
         xQueueSend(xQueue_Lux, &lux_value,portMAX_DELAY);
-        vTaskDelay(1000);
+        vTaskDelay(500);
     }
 }
 
@@ -97,7 +99,10 @@ void SendMessege(void *pvParameters)
     {
         float messege[3];
         xQueueReceive(xQueue_Messege, messege, portMAX_DELAY);
+        //包头
+        USART1_SendString("start");
         USART1_Send((uint8_t *)messege, 12);
+        USART1_SendString("end");
         vTaskDelay(1000);
     }
 }

@@ -11,5 +11,9 @@
 #define HIGH_PRIORITY 3
 #define MID_PRIORITY 2
 #define LOW_PRIORITY 1
+void ReadLuxTask(void *pvParameters);
+void GetMessege(void *pvParameters);
+void SendMessege(void *pvParameters);
+void ReadTemAndHumTask(void *pvParameters);
 void start_task(void *pvParameters);
 #endif

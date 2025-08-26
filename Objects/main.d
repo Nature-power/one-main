@@ -39,11 +39,11 @@
 .\objects\main.o: .\freertos\inc\task.h
 .\objects\main.o: .\freertos\inc\list.h
 .\objects\main.o: .\HardWare\usart1.h
-.\objects\main.o: .\HardWare\delay.h
-.\objects\main.o: .\HardWare\BH1750.h
-.\objects\main.o: .\HardWare\MyI2C.h
 .\objects\main.o: .\MyTask\MyTask.h
 .\objects\main.o: .\freertos\inc\queue.h
 .\objects\main.o: .\freertos\inc\semphr.h
 .\objects\main.o: .\MyTask\DHT11Task.h
 .\objects\main.o: .\HardWare\DHT11.h
+.\objects\main.o: .\HardWare\delay.h
+.\objects\main.o: .\HardWare\BH1750.h
+.\objects\main.o: .\HardWare\MyI2C.h

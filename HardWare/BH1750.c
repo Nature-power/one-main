@@ -24,7 +24,7 @@ void BH1750_Power(void)
 void BH1750_Init(void)
 {
     MyI2C_Init();
-    BH1750_Power();
+    // BH1750_Power();
 }
 
 void BH1750_Measurement(void)
