@@ -1,8 +1,8 @@
 .\objects\stream_buffer.o: freertos\src\stream_buffer.c
-.\objects\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\stream_buffer.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\string.h
 .\objects\stream_buffer.o: .\freertos\inc\FreeRTOS.h
-.\objects\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\stream_buffer.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\stream_buffer.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\stream_buffer.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\stream_buffer.o: .\freertos\FreeRTOSConfig.h
 .\objects\stream_buffer.o: .\freertos\inc\projdefs.h
 .\objects\stream_buffer.o: .\freertos\inc\portable.h

@@ -3,7 +3,7 @@
 .\objects\ina219.o: HardWare\MyI2C.h
 .\objects\ina219.o: .\Start\stm32f10x.h
 .\objects\ina219.o: .\Start\core_cm3.h
-.\objects\ina219.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\ina219.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\ina219.o: .\Start\system_stm32f10x.h
 .\objects\ina219.o: .\User\stm32f10x_conf.h
 .\objects\ina219.o: .\Library\stm32f10x_adc.h

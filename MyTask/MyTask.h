@@ -7,8 +7,9 @@
 #include "semphr.h"
 #include "DHT11Task.h"
 #include "BH1750.h"
-#define STK_SIZE 256
+#define STK_SIZE 128
 #define HIGH_PRIORITY 3
 #define MID_PRIORITY 2
 #define LOW_PRIORITY 1
+void start_task(void *pvParameters);
 #endif

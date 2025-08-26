@@ -1,7 +1,7 @@
 .\objects\croutine.o: freertos\src\croutine.c
 .\objects\croutine.o: .\freertos\inc\FreeRTOS.h
-.\objects\croutine.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\croutine.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\croutine.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\croutine.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\croutine.o: .\freertos\FreeRTOSConfig.h
 .\objects\croutine.o: .\freertos\inc\projdefs.h
 .\objects\croutine.o: .\freertos\inc\portable.h

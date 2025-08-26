@@ -1,9 +1,9 @@
 .\objects\heap_4.o: freertos\port\heap_4.c
-.\objects\heap_4.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\objects\heap_4.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\heap_4.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\heap_4.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\string.h
 .\objects\heap_4.o: .\freertos\inc\FreeRTOS.h
-.\objects\heap_4.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\heap_4.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\heap_4.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\heap_4.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\heap_4.o: .\freertos\FreeRTOSConfig.h
 .\objects\heap_4.o: .\freertos\inc\projdefs.h
 .\objects\heap_4.o: .\freertos\inc\portable.h

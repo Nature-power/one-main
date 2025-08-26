@@ -1,8 +1,8 @@
 .\objects\timers.o: freertos\src\timers.c
-.\objects\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\timers.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\timers.o: .\freertos\inc\FreeRTOS.h
-.\objects\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\timers.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\timers.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\timers.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\timers.o: .\freertos\FreeRTOSConfig.h
 .\objects\timers.o: .\freertos\inc\projdefs.h
 .\objects\timers.o: .\freertos\inc\portable.h

@@ -2,7 +2,8 @@
 #define __DHT11_H
 #include "stm32f10x.h" // Device header
 #include "delay.h"
-
+#include "FreeRTOS.h"
+#include "task.h"
 #define dht11_high GPIO_SetBits(GPIOB, GPIO_Pin_12)
 #define dht11_low GPIO_ResetBits(GPIOB, GPIO_Pin_12)
 #define Read_Data GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_12)

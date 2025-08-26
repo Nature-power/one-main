@@ -1,9 +1,9 @@
 .\objects\queue.o: freertos\src\queue.c
-.\objects\queue.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\objects\queue.o: D:\keil5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\queue.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\queue.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\string.h
 .\objects\queue.o: .\freertos\inc\FreeRTOS.h
-.\objects\queue.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\queue.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\queue.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\queue.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\queue.o: .\freertos\FreeRTOSConfig.h
 .\objects\queue.o: .\freertos\inc\projdefs.h
 .\objects\queue.o: .\freertos\inc\portable.h

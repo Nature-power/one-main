@@ -2,7 +2,7 @@
 .\objects\rgb.o: HardWare\RGB.h
 .\objects\rgb.o: .\Start\stm32f10x.h
 .\objects\rgb.o: .\Start\core_cm3.h
-.\objects\rgb.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\rgb.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\rgb.o: .\Start\system_stm32f10x.h
 .\objects\rgb.o: .\User\stm32f10x_conf.h
 .\objects\rgb.o: .\Library\stm32f10x_adc.h

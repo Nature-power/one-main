@@ -2,7 +2,7 @@
 .\objects\dht11task.o: MyTask\DHT11Task.h
 .\objects\dht11task.o: .\Start\stm32f10x.h
 .\objects\dht11task.o: .\Start\core_cm3.h
-.\objects\dht11task.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\dht11task.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\dht11task.o: .\Start\system_stm32f10x.h
 .\objects\dht11task.o: .\User\stm32f10x_conf.h
 .\objects\dht11task.o: .\Library\stm32f10x_adc.h
@@ -32,7 +32,7 @@
 .\objects\dht11task.o: .\HardWare\DHT11.h
 .\objects\dht11task.o: .\HardWare\delay.h
 .\objects\dht11task.o: .\freertos\inc\FreeRTOS.h
-.\objects\dht11task.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\dht11task.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\dht11task.o: .\freertos\FreeRTOSConfig.h
 .\objects\dht11task.o: .\freertos\inc\projdefs.h
 .\objects\dht11task.o: .\freertos\inc\portable.h

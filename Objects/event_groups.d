@@ -1,8 +1,8 @@
 .\objects\event_groups.o: freertos\src\event_groups.c
-.\objects\event_groups.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\event_groups.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\event_groups.o: .\freertos\inc\FreeRTOS.h
-.\objects\event_groups.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\event_groups.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\event_groups.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\event_groups.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\event_groups.o: .\freertos\FreeRTOSConfig.h
 .\objects\event_groups.o: .\freertos\inc\projdefs.h
 .\objects\event_groups.o: .\freertos\inc\portable.h

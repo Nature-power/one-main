@@ -49,6 +49,8 @@
 ".\objects\rgb.o"
 ".\objects\keytask.o"
 ".\objects\dht11task.o"
+".\objects\mytask.o"
+".\objects\myqueue.o"
 --strict --scatter ".\Objects\start.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

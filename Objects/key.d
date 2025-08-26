@@ -1,8 +1,8 @@
 .\objects\key.o: HardWare\Key.c
 .\objects\key.o: HardWare\Key.h
 .\objects\key.o: .\freertos\inc\FreeRTOS.h
-.\objects\key.o: D:\keil5\ARM\ARMCC\Bin\..\include\stddef.h
-.\objects\key.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\key.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\key.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\key.o: .\freertos\FreeRTOSConfig.h
 .\objects\key.o: .\freertos\inc\projdefs.h
 .\objects\key.o: .\freertos\inc\portable.h

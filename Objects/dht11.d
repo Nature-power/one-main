@@ -2,7 +2,7 @@
 .\objects\dht11.o: HardWare\DHT11.h
 .\objects\dht11.o: .\Start\stm32f10x.h
 .\objects\dht11.o: .\Start\core_cm3.h
-.\objects\dht11.o: D:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\dht11.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\dht11.o: .\Start\system_stm32f10x.h
 .\objects\dht11.o: .\User\stm32f10x_conf.h
 .\objects\dht11.o: .\Library\stm32f10x_adc.h

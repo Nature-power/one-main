@@ -1,6 +1,11 @@
+/*
+占用资源GPIOB12
+*/
+
+
 #include "DHT11.h"
 
-// 数据
+// 数据缓冲区
 uint8_t rec_data[4];
 
 // 对于stm32来说，是输出
@@ -39,8 +44,8 @@ void DHT11_Start(void)
 	dht11_high; // 先拉高
 	delay_us(30);
 
-	dht11_low; // 拉低电平至少18us
-	delay_ms(20);
+	dht11_low; // 拉低电平至少18ms
+	vTaskDelay(19);
 
 	dht11_high; // 拉高电平20~40us
 	delay_us(30);
