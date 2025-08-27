@@ -31,3 +31,15 @@
 .\objects\bh1750.o: .\Library\misc.h
 .\objects\bh1750.o: HardWare\MyI2C.h
 .\objects\bh1750.o: HardWare\Delay.h
+.\objects\bh1750.o: .\freertos\inc\FreeRTOS.h
+.\objects\bh1750.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\bh1750.o: .\freertos\FreeRTOSConfig.h
+.\objects\bh1750.o: .\freertos\inc\projdefs.h
+.\objects\bh1750.o: .\freertos\inc\portable.h
+.\objects\bh1750.o: .\freertos\inc\deprecated_definitions.h
+.\objects\bh1750.o: .\freertos\port\portmacro.h
+.\objects\bh1750.o: .\freertos\inc\mpu_wrappers.h
+.\objects\bh1750.o: .\freertos\inc\semphr.h
+.\objects\bh1750.o: .\freertos\inc\queue.h
+.\objects\bh1750.o: .\freertos\inc\task.h
+.\objects\bh1750.o: .\freertos\inc\list.h

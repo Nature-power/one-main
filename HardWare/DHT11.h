@@ -4,13 +4,13 @@
 #include "delay.h"
 #include "FreeRTOS.h"
 #include "task.h"
-#define dht11_high GPIO_SetBits(GPIOB, GPIO_Pin_12)
-#define dht11_low GPIO_ResetBits(GPIOB, GPIO_Pin_12)
-#define Read_Data GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_12)
-#define DHT11_DATA_Pin GPIO_Pin_12
+#define dht11_high GPIO_SetBits(GPIOB, GPIO_Pin_14)
+#define dht11_low GPIO_ResetBits(GPIOB, GPIO_Pin_14)
+#define Read_Data GPIO_ReadInputDataBit(GPIOB, GPIO_Pin_14)
+#define DHT11_DATA_Pin GPIO_Pin_14
 #define DHT11_DATA_GPIO_CLK_ENABLE() RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
 #define DHT11_DATA_GPIO_Port GPIOB
-extern uint8_t rec_data[4];
+extern float rec_data[2];
 void DHT11_GPIO_Init_OUT(void);
 
 void DHT11_GPIO_Init_IN(void);

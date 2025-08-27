@@ -33,3 +33,15 @@
 .\objects\oled.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\oled.o: HardWare\oledfont.h
 .\objects\oled.o: HardWare\delay.h
+.\objects\oled.o: .\freertos\inc\FreeRTOS.h
+.\objects\oled.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\oled.o: .\freertos\FreeRTOSConfig.h
+.\objects\oled.o: .\freertos\inc\projdefs.h
+.\objects\oled.o: .\freertos\inc\portable.h
+.\objects\oled.o: .\freertos\inc\deprecated_definitions.h
+.\objects\oled.o: .\freertos\port\portmacro.h
+.\objects\oled.o: .\freertos\inc\mpu_wrappers.h
+.\objects\oled.o: .\freertos\inc\semphr.h
+.\objects\oled.o: .\freertos\inc\queue.h
+.\objects\oled.o: .\freertos\inc\task.h
+.\objects\oled.o: .\freertos\inc\list.h

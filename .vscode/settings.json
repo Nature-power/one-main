@@ -19,6 +19,8 @@
         "freertos.h": "c",
         "rgb.h": "c",
         "mytask.h": "c",
-        "queue.h": "c"
+        "queue.h": "c",
+        "semaphore": "c",
+        "semphr.h": "c"
     }
 }

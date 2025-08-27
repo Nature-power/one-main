@@ -30,3 +30,15 @@
 .\objects\motor.o: .\Library\stm32f10x_wwdg.h
 .\objects\motor.o: .\Library\misc.h
 .\objects\motor.o: HardWare\delay.h
+.\objects\motor.o: .\freertos\inc\FreeRTOS.h
+.\objects\motor.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\motor.o: .\freertos\FreeRTOSConfig.h
+.\objects\motor.o: .\freertos\inc\projdefs.h
+.\objects\motor.o: .\freertos\inc\portable.h
+.\objects\motor.o: .\freertos\inc\deprecated_definitions.h
+.\objects\motor.o: .\freertos\port\portmacro.h
+.\objects\motor.o: .\freertos\inc\mpu_wrappers.h
+.\objects\motor.o: .\freertos\inc\semphr.h
+.\objects\motor.o: .\freertos\inc\queue.h
+.\objects\motor.o: .\freertos\inc\task.h
+.\objects\motor.o: .\freertos\inc\list.h

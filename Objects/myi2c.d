@@ -30,3 +30,15 @@
 .\objects\myi2c.o: .\Library\stm32f10x_wwdg.h
 .\objects\myi2c.o: .\Library\misc.h
 .\objects\myi2c.o: HardWare\Delay.h
+.\objects\myi2c.o: .\freertos\inc\FreeRTOS.h
+.\objects\myi2c.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\myi2c.o: .\freertos\FreeRTOSConfig.h
+.\objects\myi2c.o: .\freertos\inc\projdefs.h
+.\objects\myi2c.o: .\freertos\inc\portable.h
+.\objects\myi2c.o: .\freertos\inc\deprecated_definitions.h
+.\objects\myi2c.o: .\freertos\port\portmacro.h
+.\objects\myi2c.o: .\freertos\inc\mpu_wrappers.h
+.\objects\myi2c.o: .\freertos\inc\semphr.h
+.\objects\myi2c.o: .\freertos\inc\queue.h
+.\objects\myi2c.o: .\freertos\inc\task.h
+.\objects\myi2c.o: .\freertos\inc\list.h

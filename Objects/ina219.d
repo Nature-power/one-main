@@ -31,3 +31,15 @@
 .\objects\ina219.o: .\Library\stm32f10x_wwdg.h
 .\objects\ina219.o: .\Library\misc.h
 .\objects\ina219.o: HardWare\Delay.h
+.\objects\ina219.o: .\freertos\inc\FreeRTOS.h
+.\objects\ina219.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\ina219.o: .\freertos\FreeRTOSConfig.h
+.\objects\ina219.o: .\freertos\inc\projdefs.h
+.\objects\ina219.o: .\freertos\inc\portable.h
+.\objects\ina219.o: .\freertos\inc\deprecated_definitions.h
+.\objects\ina219.o: .\freertos\port\portmacro.h
+.\objects\ina219.o: .\freertos\inc\mpu_wrappers.h
+.\objects\ina219.o: .\freertos\inc\semphr.h
+.\objects\ina219.o: .\freertos\inc\queue.h
+.\objects\ina219.o: .\freertos\inc\task.h
+.\objects\ina219.o: .\freertos\inc\list.h

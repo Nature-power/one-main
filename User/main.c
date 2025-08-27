@@ -39,52 +39,52 @@ int main()
 //     myTaskHandler = NULL;
 // }
 
-void ReadLux(void *pvParameters)
-{
-    float lux_value;
-    uint8_t Buff[2];
-    uint16_t data;
-    // 发送测量指令并读取
-    uint8_t power=BH1750_ORDER_POWER;
-    uint8_t measurement = BH1750_ORDER_MEASUREMENT;
-    while (1)
-    {
-        // 通过xSemaphore_MyI2C信号避免冲突
-        // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
-        MyI2C_Write(BH1750_ADDRESS, &power, 1);
-        MyI2C_Write(BH1750_ADDRESS, &measurement, 1);
-        // xSemaphoreGive(xSemaphore_MyI2C);
-        // vTaskDelay(19);
-        delay_ms(19);
-        // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
-        MyI2c_Read(BH1750_ADDRESS, Buff, 2);
-        // xSemaphoreGive(xSemaphore_MyI2C);
+// void ReadLux(void *pvParameters)
+// {
+//     float lux_value;
+//     uint8_t Buff[2];
+//     uint16_t data;
+//     // 发送测量指令并读取
+//     uint8_t power=BH1750_ORDER_POWER;
+//     uint8_t measurement = BH1750_ORDER_MEASUREMENT;
+//     while (1)
+//     {
+//         // 通过xSemaphore_MyI2C信号避免冲突
+//         // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+//         MyI2C_Write(BH1750_ADDRESS, &power, 1);
+//         MyI2C_Write(BH1750_ADDRESS, &measurement, 1);
+//         // xSemaphoreGive(xSemaphore_MyI2C);
+//         // vTaskDelay(19);
+//         delay_ms(19);
+//         // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+//         MyI2c_Read(BH1750_ADDRESS, Buff, 2);
+//         // xSemaphoreGive(xSemaphore_MyI2C);
 
-        //数据处理
-        data = Buff[0];
-        data <<= 8;
-        data |= Buff[1];
-        lux_value = data * BH1750_RESOLUTION / 1.2;
-        // xQueueSend(xQueue_Lux, &lux_value,portMAX_DELAY);
-        // vTaskDelay(500);
-        delay_ms(1000);
-    }
-}
- void test(void)
- {
-     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
-     GPIO_InitTypeDef GPIO_InitStructure;
-     GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
-     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
-     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
-     GPIO_Init(GPIOB, &GPIO_InitStructure);
-     while (1)
-     {
-         /* code */
-         GPIO_ResetBits(GPIOB,GPIO_Pin_10);
-         delay_ms(1000);
-         GPIO_SetBits(GPIOB,GPIO_Pin_10);
-         delay_ms(1000);
-     }
+//         //数据处理
+//         data = Buff[0];
+//         data <<= 8;
+//         data |= Buff[1];
+//         lux_value = data * BH1750_RESOLUTION / 1.2;
+//         // xQueueSend(xQueue_Lux, &lux_value,portMAX_DELAY);
+//         // vTaskDelay(500);
+//         delay_ms(1000);
+//     }
+// }
+//  void test(void)
+//  {
+//      RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOB, ENABLE);
+//      GPIO_InitTypeDef GPIO_InitStructure;
+//      GPIO_InitStructure.GPIO_Pin = GPIO_Pin_10;
+//      GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
+//      GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
+//      GPIO_Init(GPIOB, &GPIO_InitStructure);
+//      while (1)
+//      {
+//          /* code */
+//          GPIO_ResetBits(GPIOB,GPIO_Pin_10);
+//          delay_ms(1000);
+//          GPIO_SetBits(GPIOB,GPIO_Pin_10);
+//          delay_ms(1000);
+//      }
   
- }
+//  }

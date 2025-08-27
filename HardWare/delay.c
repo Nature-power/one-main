@@ -1,4 +1,4 @@
-#include "stm32f10x.h"
+#include "delay.h"
 
 /**
  * @brief  微秒级延时
@@ -17,6 +17,8 @@
 // }
 uint16_t fac_us;
 uint16_t fac_ms;
+SemaphoreHandle_t xDelay_semaphore;
+
 void delay_Init(void)
 {
 	TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
@@ -27,6 +29,8 @@ void delay_Init(void)
 	TIM_TimeBaseInitStructure.TIM_CounterMode = TIM_CounterMode_Down;
 	TIM_TimeBaseInitStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	TIM_TimeBaseInit(TIM5, &TIM_TimeBaseInitStructure);
+	xDelay_semaphore = xSemaphoreCreateBinary();
+	xSemaphoreGive(xDelay_semaphore);
 }
 void delay_us(uint32_t nus)
 {
@@ -40,8 +44,8 @@ void delay_us(uint32_t nus)
 	// 	;									 // 等待计数到0
 	// SysTick->CTRL = SysTick_CTRL_ENABLE_Msk; // 关闭定时器
 	// SysTick->VAL = 0x00;
-
-	 RCC->APB1ENR |= 1 << 2;
+	xSemaphoreTake(xDelay_semaphore, portMAX_DELAY);
+	RCC->APB1ENR |= 1 << 2;
 
 	TIM5->CNT = nus - 1;	  // 向计数器装要递减的数，减到0后会触发定时器的TIM_FLAG_UpDate标志位
 	TIM5->CR1 |= TIM_CR1_CEN; // 使能计数器， 计数器开始递减
@@ -49,6 +53,7 @@ void delay_us(uint32_t nus)
 		;						  // 等到计数器减到0
 	TIM5->CR1 &= (~TIM_CR1_CEN);  // 关闭计数器
 	TIM5->SR &= ~TIM_FLAG_Update; // 清除定时器变为0的标志位
+	xSemaphoreGive(xDelay_semaphore);
 }
 
 /**

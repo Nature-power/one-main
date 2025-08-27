@@ -6,7 +6,7 @@
 #include "DHT11.h"
 
 // 数据缓冲区
-uint8_t rec_data[4];
+float rec_data[2];
 
 // 对于stm32来说，是输出
 void DHT11_GPIO_Init_OUT(void)
@@ -48,7 +48,7 @@ void DHT11_Start(void)
 	vTaskDelay(19);
 
 	dht11_high; // 拉高电平20~40us
-	delay_us(30);
+	delay_us(20);
 
 	DHT11_GPIO_Init_IN(); // 输入模式
 }
@@ -88,7 +88,7 @@ void DHT11_Rec_Data(void)
 
 	DHT11_Start(); // 主机发送信号
 	dht11_high;	   // 拉高电平
-
+	delay_us(30);
 	if (Read_Data == 0) // 判断DHT11是否响应
 	{
 		while (Read_Data == 0)
@@ -114,8 +114,9 @@ void DHT11_Rec_Data(void)
 			TL = T_L;
 		}
 	}
-	rec_data[0] = RH;
-	rec_data[1] = RL;
-	rec_data[2] = TH;
-	rec_data[3] = TL;
+	rec_data[1]=RH;
+	rec_data[1]+=(float)RL/100;
+	rec_data[0]=TH;
+	rec_data[0]+=(float)TL/100;
+
 }

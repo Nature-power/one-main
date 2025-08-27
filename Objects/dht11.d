@@ -38,5 +38,7 @@
 .\objects\dht11.o: .\freertos\inc\deprecated_definitions.h
 .\objects\dht11.o: .\freertos\port\portmacro.h
 .\objects\dht11.o: .\freertos\inc\mpu_wrappers.h
+.\objects\dht11.o: .\freertos\inc\semphr.h
+.\objects\dht11.o: .\freertos\inc\queue.h
 .\objects\dht11.o: .\freertos\inc\task.h
 .\objects\dht11.o: .\freertos\inc\list.h

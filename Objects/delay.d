@@ -1,4 +1,5 @@
 .\objects\delay.o: HardWare\delay.c
+.\objects\delay.o: HardWare\delay.h
 .\objects\delay.o: .\Start\stm32f10x.h
 .\objects\delay.o: .\Start\core_cm3.h
 .\objects\delay.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stdint.h
@@ -28,3 +29,15 @@
 .\objects\delay.o: .\Library\stm32f10x_usart.h
 .\objects\delay.o: .\Library\stm32f10x_wwdg.h
 .\objects\delay.o: .\Library\misc.h
+.\objects\delay.o: .\freertos\inc\FreeRTOS.h
+.\objects\delay.o: E:\stm32\mdk\ARM\ARMCC\Bin\..\include\stddef.h
+.\objects\delay.o: .\freertos\FreeRTOSConfig.h
+.\objects\delay.o: .\freertos\inc\projdefs.h
+.\objects\delay.o: .\freertos\inc\portable.h
+.\objects\delay.o: .\freertos\inc\deprecated_definitions.h
+.\objects\delay.o: .\freertos\port\portmacro.h
+.\objects\delay.o: .\freertos\inc\mpu_wrappers.h
+.\objects\delay.o: .\freertos\inc\semphr.h
+.\objects\delay.o: .\freertos\inc\queue.h
+.\objects\delay.o: .\freertos\inc\task.h
+.\objects\delay.o: .\freertos\inc\list.h

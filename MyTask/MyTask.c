@@ -53,16 +53,20 @@ void ReadLuxTask(void *pvParameters)
     uint8_t measurement = BH1750_ORDER_MEASUREMENT;
     while (1)
     {
-        // 通过xSemaphore_MyI2C信号避免冲突
-        xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+        // 通过xSemaphore_MyI2C信号避免冲突     已在MyI2C内部处理
+        // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
         MyI2C_Write(BH1750_ADDRESS, &power, 1);
         MyI2C_Write(BH1750_ADDRESS, &measurement, 1);
-        xSemaphoreGive(xSemaphore_MyI2C);
+
+        // 通过xSemaphore_MyI2C信号避免冲突     已在MyI2C内部处理
+        // xSemaphoreGive(xSemaphore_MyI2C);
         vTaskDelay(19);
         // delay_ms(19);
-        xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+        // 通过xSemaphore_MyI2C信号避免冲突     已在MyI2C内部处理
+        // xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
         MyI2c_Read(BH1750_ADDRESS, Buff, 2);
-        xSemaphoreGive(xSemaphore_MyI2C);
+        // 通过xSemaphore_MyI2C信号避免冲突     已在MyI2C内部处理
+        // xSemaphoreGive(xSemaphore_MyI2C);
 
         //数据处理
         data = Buff[0];

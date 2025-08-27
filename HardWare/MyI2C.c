@@ -1,7 +1,9 @@
 /*
 使用资源B10，B11
+MyI2C使用信号量去避免多个任务同时访问I2C
 */
 #include "MyI2C.h"
+extern SemaphoreHandle_t xSemaphore_MyI2C;
 void MyI2C_W_CLK(uint8_t BitValue)
 {
     GPIO_WriteBit(I2C_Pport, I2C_SCL, (BitAction)BitValue);
@@ -102,6 +104,8 @@ uint8_t MyI2C_ADDWR(uint8_t addr, uint8_t w_r)
 
 uint8_t MyI2C_Write(uint8_t addr, uint8_t *data, uint16_t len)
 {
+
+    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
     MyI2C_Start();
     MyI2C_SendByte(MyI2C_ADDWR(addr, MyI2C_WRITE));
     if (MyI2C_ReceiveAck())
@@ -119,10 +123,12 @@ uint8_t MyI2C_Write(uint8_t addr, uint8_t *data, uint16_t len)
         }
     }
     MyI2C_Stop();
+    xSemaphoreGive(xSemaphore_MyI2C);
     return 1;
 }
 uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len)
 {
+    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
     MyI2C_Start();
     MyI2C_SendByte(MyI2C_ADDWR(addr, MyI2C_READ));
     if (MyI2C_ReceiveAck())
@@ -136,11 +142,42 @@ uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len)
         MyI2C_SendAck(i != len - 1 ? 0 : 1);
     }
     MyI2C_Stop();
+    xSemaphoreGive(xSemaphore_MyI2C);
+    return 1;
+}
+/**
+ * @brief 通过I2C读取指定设备寄存器的数据
+ * @param addr I2C设备地址
+ * @param regAddr 要读取的寄存器地址
+ * @param data 用于存储读取数据的缓冲区指针
+ * @param len 要读取的数据长度
+ * @return 读取成功返回1，失败返回0
+ */
+uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
+{
+    /* 获取I2C总线访问权限 */
+    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+    
+    /* 先写入要读取的寄存器地址 */
+    if (!MyI2C_Write(addr, &regAddr, 1))
+    {
+        return 0;
+    }
+    
+    /* 从指定寄存器读取数据 */
+    if (!MyI2c_Read(addr, data, len))
+    {
+        return 0;
+    }
+    
+    /* 释放I2C总线访问权限 */
+    xSemaphoreGive(xSemaphore_MyI2C);
+    
     return 1;
 }
 uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
 {
-
+    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
     if (!MyI2C_Write(addr, &regAddr, 1))
     {
         return 0;
@@ -149,5 +186,6 @@ uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len
     {
         return 0;
     }
+    xSemaphoreGive(xSemaphore_MyI2C);
     return 1;
 }
