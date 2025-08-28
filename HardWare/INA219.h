@@ -58,7 +58,10 @@
 #define INA219_CONFIG_MODE_SANDBVOLT_CONTINUOUS 0x07
 #include "MyI2C.h"
 #include "stm32f10x.h"
-uint16_t INA219_WriteReg(uint8_t registerAdd, uint16_t data);
-uint16_t INA219_ReadReg(uint8_t registerAdd);
+void INA219_WriteReg(uint8_t registerAdd, uint16_t data);
+void INA219_ReadReg(uint8_t registerAdd, uint16_t *data);
 void INA219_Init(void);
+void INA219_GetBusVoltage_mV(float *data);
+void INA219_GetCurrent_uA(float *data);
+
 #endif

@@ -47,3 +47,4 @@
 .\objects\main.o: .\HardWare\delay.h
 .\objects\main.o: .\HardWare\BH1750.h
 .\objects\main.o: .\HardWare\MyI2C.h
+.\objects\main.o: .\HardWare\INA219.h

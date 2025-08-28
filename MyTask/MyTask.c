@@ -26,6 +26,17 @@ void start_task(void *pvParameters)
 /*
 读取温度、湿度，考虑到它读取需要精准的延时函数，所以配比高优先级，并使用vTaskDelay进行阻塞
 */
+void ReadCurrentAndVoltageTask(void *pvParameters)
+{
+    float messege[3];
+    while (1)
+    {
+        // messege[0] = GetCurrent();
+        // messege[1] = GetVoltage();
+        // xQueueSend(xQueue_Messege, messege, portMAX_DELAY);
+        vTaskDelay(500);
+    }
+}
 void ReadTemAndHumTask(void *pvParameters)
 {
     float *data;

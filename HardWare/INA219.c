@@ -12,7 +12,7 @@ void INA219_Init(void)
     INA219_WriteReg(INA219_REG_CALIBRATION, 0x1000);
 }
 
-uint16_t INA219_WriteReg(uint8_t registerAdd, uint16_t data)
+void INA219_WriteReg(uint8_t registerAdd, uint16_t data)
 {
 
     // MyI2C_Start();
@@ -40,7 +40,7 @@ uint16_t INA219_WriteReg(uint8_t registerAdd, uint16_t data)
     MyI2C_Write(INA219_ADDRESS, addr_w, 4);
     
 }
-uint16_t INA219_ReadReg(uint8_t registerAdd,uint16_t *data)
+void INA219_ReadReg(uint8_t registerAdd,uint16_t *data)
 {
     // uint16_t data = 0;
     // MyI2C_Start();
@@ -68,5 +68,19 @@ uint16_t INA219_ReadReg(uint8_t registerAdd,uint16_t *data)
     // data |= MyI2C_ReceiveByte();
     // MyI2C_SendAck(1);
     // MyI2C_Stop();
-    MyI2c_ReadReg(INA219_ADDRESS, registerAdd, data, 2);
+    MyI2C_ReadReg(INA219_ADDRESS, registerAdd, (uint8_t *)data, 2);
 }
+
+void INA219_GetBusVoltage_mV(float *data)
+{
+    uint16_t temp; 
+    INA219_ReadReg(INA219_REG_BUS_VOLTAGE, &temp);
+    *data = (float)(temp >> 3) * 4;
+}
+
+void INA219_GetCurrent_uA(float *data)
+{
+    uint16_t temp;
+    INA219_ReadReg(INA219_REG_CURRENT, &temp);
+    *data = (float)(temp >> 3) * 1;  
+}  

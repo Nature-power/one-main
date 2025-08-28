@@ -9,26 +9,36 @@
 // #include "queue.h"
 // #include "RGB.h"
 #include "MyTask.h"
+#include "INA219.h"
 extern SemaphoreHandle_t xSemaphore_MyI2C;
 extern TaskHandle_t StartTask_Handle;
-void ReadLux(void *pvParameters);
+// void ReadLux(void *pvParameters);
 // void test(void);
 int main()
 {
+    float voltage,current;
 
     // xTaskCreate(myTask1, "Task1", 128, NULL, 2, NULL);
     SystemInit();
     delay_Init();
-    // MyI2C_Init();
+    MyI2C_Init();
     USART1_Init(115200);
-    BH1750_Init();
-    xTaskCreate(start_task,"start_task",128,NULL,5,&StartTask_Handle);
-    vTaskStartScheduler();
-    // ReadLux(NULL);
-    // test();
+    // BH1750_Init();
+    // xTaskCreate(start_task,"start_task",128,NULL,5,&StartTask_Handle);
+    // vTaskStartScheduler();
+ 
+    INA219_Init();
+    // uint16_t i;
     while (1)
     {
-     
+     INA219_GetBusVoltage_mV(&voltage);
+     INA219_GetCurrent_uA(&current);
+    //  USART1_SendString("Voltage:");
+     USART1_Send((uint8_t *)&voltage,4);
+    //  USART1_SendString("current:");
+     USART1_Send((uint8_t *)&current,4);
+    // USART1_SendString("\r\n");
+     delay_ms(2000);
        
     }
 }

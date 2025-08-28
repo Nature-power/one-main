@@ -23,6 +23,13 @@ uint8_t MyI2C_R_SDA(void)
 }
 void MyI2C_Init(void)
 {
+    
+    //start_task里面也创建了信号量记得优化
+    xSemaphore_MyI2C = xSemaphoreCreateBinary();
+    xSemaphoreGive(xSemaphore_MyI2C);
+
+
+
     I2C_GPIO_CLK_ENABLE();
     GPIO_InitTypeDef GPIO_InitStructure;
     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_OD;
@@ -110,7 +117,7 @@ uint8_t MyI2C_Write(uint8_t addr, uint8_t *data, uint16_t len)
     MyI2C_SendByte(MyI2C_ADDWR(addr, MyI2C_WRITE));
     if (MyI2C_ReceiveAck())
     {
-        MyI2C_Stop();
+        MyI2C_Stop();    xSemaphoreGive(xSemaphore_MyI2C);
         return 0;
     }
     for (uint16_t i = 0; i < len; i++)
@@ -118,7 +125,7 @@ uint8_t MyI2C_Write(uint8_t addr, uint8_t *data, uint16_t len)
         MyI2C_SendByte(data[i]);
         if (MyI2C_ReceiveAck())
         {
-            MyI2C_Stop();
+            MyI2C_Stop();    xSemaphoreGive(xSemaphore_MyI2C);
             return 0;
         }
     }
@@ -133,12 +140,12 @@ uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len)
     MyI2C_SendByte(MyI2C_ADDWR(addr, MyI2C_READ));
     if (MyI2C_ReceiveAck())
     {
-        MyI2C_Stop();
+        MyI2C_Stop();    xSemaphoreGive(xSemaphore_MyI2C);
         return 0;
     }
     for (uint16_t i = 0; i < len; i++)
     {
-        data[i] = MyI2C_ReceiveByte();
+        data[i] = MyI2C_ReceiveByte();    xSemaphoreGive(xSemaphore_MyI2C);
         MyI2C_SendAck(i != len - 1 ? 0 : 1);
     }
     MyI2C_Stop();
@@ -153,39 +160,39 @@ uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len)
  * @param len 要读取的数据长度
  * @return 读取成功返回1，失败返回0
  */
-uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
+uint8_t MyI2C_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
 {
     /* 获取I2C总线访问权限 */
-    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
-    
+
+
     /* 先写入要读取的寄存器地址 */
     if (!MyI2C_Write(addr, &regAddr, 1))
-    {
+    {    
         return 0;
     }
-    
+
     /* 从指定寄存器读取数据 */
     if (!MyI2c_Read(addr, data, len))
-    {
+    {    
         return 0;
     }
-    
+
     /* 释放I2C总线访问权限 */
-    xSemaphoreGive(xSemaphore_MyI2C);
-    
+
+
     return 1;
 }
-uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
-{
-    xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
-    if (!MyI2C_Write(addr, &regAddr, 1))
-    {
-        return 0;
-    }
-    if (!MyI2c_Read(addr, data, len))
-    {
-        return 0;
-    }
-    xSemaphoreGive(xSemaphore_MyI2C);
-    return 1;
-}
+// uint8_t MyI2C_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len)
+// {
+//     xSemaphoreTake(xSemaphore_MyI2C, portMAX_DELAY);
+//     if (!MyI2C_Write(addr, &regAddr, 1))
+//     {
+//         return 0;
+//     }
+//     if (!MyI2c_Read(addr, data, len))
+//     {
+//         return 0;
+//     }
+//     xSemaphoreGive(xSemaphore_MyI2C);
+//     return 1;
+// }

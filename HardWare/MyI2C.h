@@ -23,7 +23,7 @@ uint8_t MyI2C_ReceiveAck(void);
 uint8_t MyI2C_ADDWR(uint8_t addr, uint8_t w_r);
 
  //对外接口
-uint8_t MyI2c_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len); 
+uint8_t MyI2C_ReadReg(uint8_t addr, uint8_t regAddr, uint8_t *data, uint16_t len); 
 uint8_t MyI2C_Write(uint8_t addr, uint8_t *data, uint16_t len);
-uint8_t MyI2c_Read(uint8_t addr, uint8_t *data, uint16_t len);
+uint8_t MyI2C_Read(uint8_t addr, uint8_t *data, uint16_t len);
 #endif
