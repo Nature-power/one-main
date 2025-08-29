@@ -1,3 +1,12 @@
-Load "e:\\stm32\\project\\one-main\\Objects\\start.axf" 
-Erase Done.Programming Done.Verify OK.Application running ...
-Flash Load finished at 21:52:32
+*** Using Compiler 'V5.06 update 5 (build 528)', folder: 'E:\stm32\mdk\ARM\ARMCC\Bin'
+Build target 'Target 1'
+compiling main.c...
+compiling MyTask.c...
+MyTask\MyTask.c(78): warning:  #223-D: function "MyI2c_Read" declared implicitly
+          MyI2c_Read(BH1750_ADDRESS, Buff, 2);
+MyTask\MyTask.c(133): error:  #20: identifier "order" is undefined
+          switch (order)
+MyTask\MyTask.c: 1 warning, 1 error
+".\Objects\start.axf" - 1 Error(s), 1 Warning(s).
+Target not created.
+Build Time Elapsed:  00:00:02

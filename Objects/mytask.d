@@ -47,3 +47,7 @@
 .\objects\mytask.o: .\HardWare\USART1.h
 .\objects\mytask.o: .\HardWare\BH1750.h
 .\objects\mytask.o: .\HardWare\MyI2C.h
+.\objects\mytask.o: .\HardWare\INA219.h
+.\objects\mytask.o: .\HardWare\RGB.h
+.\objects\mytask.o: .\HardWare\DMA.c
+.\objects\mytask.o: .\HardWare\DMA.h

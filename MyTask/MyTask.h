@@ -7,6 +7,11 @@
 #include "semphr.h"
 #include "DHT11Task.h"
 #include "BH1750.h"
+#include "INA219.h"
+#include "MyI2C.h"
+#include "RGB.h"
+#include "usart1.h"
+#include "relay.h"
 #define STK_SIZE 128
 #define HIGH_PRIORITY 3
 #define MID_PRIORITY 2
@@ -16,4 +21,5 @@ void GetMessege(void *pvParameters);
 void SendMessege(void *pvParameters);
 void ReadTemAndHumTask(void *pvParameters);
 void start_task(void *pvParameters);
+void ReadCurrentAndVoltageTask(void *pvParameters);
 #endif

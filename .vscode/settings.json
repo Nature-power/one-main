@@ -21,6 +21,7 @@
         "mytask.h": "c",
         "queue.h": "c",
         "semaphore": "c",
-        "semphr.h": "c"
+        "semphr.h": "c",
+        "relay.h": "c"
     }
 }

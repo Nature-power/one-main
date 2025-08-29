@@ -48,3 +48,6 @@
 .\objects\main.o: .\HardWare\BH1750.h
 .\objects\main.o: .\HardWare\MyI2C.h
 .\objects\main.o: .\HardWare\INA219.h
+.\objects\main.o: .\HardWare\RGB.h
+.\objects\main.o: .\HardWare\DMA.c
+.\objects\main.o: .\HardWare\DMA.h

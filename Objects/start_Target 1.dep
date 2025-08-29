@@ -751,8 +751,8 @@ I (.\freertos\port\portmacro.h)(0x68AADD50)
 I (.\freertos\inc\mpu_wrappers.h)(0x68AADD50)
 I (.\freertos\inc\task.h)(0x68AADD50)
 I (.\freertos\inc\list.h)(0x68AADD50)
-I (.\HardWare\usart1.h)(0x68AADD50)
-I (.\MyTask\MyTask.h)(0x68AD634F)
+I (.\HardWare\usart1.h)(0x68B15777)
+I (.\MyTask\MyTask.h)(0x68B19E4D)
 I (.\freertos\inc\queue.h)(0x68AADD50)
 I (.\freertos\inc\semphr.h)(0x68AADD50)
 I (.\MyTask\DHT11Task.h)(0x68AADD50)
@@ -761,6 +761,9 @@ I (.\HardWare\delay.h)(0x68AEBCE6)
 I (.\HardWare\BH1750.h)(0x68AADD50)
 I (.\HardWare\MyI2C.h)(0x68AF0A6C)
 I (.\HardWare\INA219.h)(0x68B05AF3)
+I (.\HardWare\RGB.h)(0x68AADD50)
+I (.\HardWare\DMA.c)(0x68AADD50)
+I (.\HardWare\DMA.h)(0x68AADD50)
 F (.\User\stm32f10x_conf.h)(0x68AADD50)()
 F (.\User\stm32f10x_it.c)(0x68AADD50)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\stm32f10x_it.o --omf_browse .\objects\stm32f10x_it.crf --depend .\objects\stm32f10x_it.d)
 I (User\stm32f10x_it.h)(0x68AADD50)
@@ -1138,9 +1141,9 @@ I (.\Library\misc.h)(0x68AADD50)
 I (HardWare\delay.h)(0x68AEBCE6)
 I (.\freertos\inc\semphr.h)(0x68AADD50)
 I (.\freertos\inc\queue.h)(0x68AADD50)
-I (HardWare\usart1.h)(0x68AADD50)
-F (.\HardWare\usart1.c)(0x68AADD50)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\usart1.o --omf_browse .\objects\usart1.crf --depend .\objects\usart1.d)
-I (HardWare\usart1.h)(0x68AADD50)
+I (HardWare\usart1.h)(0x68B15777)
+F (.\HardWare\usart1.c)(0x68B15C26)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\usart1.o --omf_browse .\objects\usart1.crf --depend .\objects\usart1.d)
+I (HardWare\usart1.h)(0x68B15777)
 I (.\Start\stm32f10x.h)(0x68AADD50)
 I (.\Start\core_cm3.h)(0x68AADD50)
 I (E:\stm32\mdk\ARM\ARMCC\include\stdint.h)(0x588B8344)
@@ -1256,7 +1259,7 @@ I (.\freertos\inc\semphr.h)(0x68AADD50)
 I (.\freertos\inc\queue.h)(0x68AADD50)
 I (.\freertos\inc\task.h)(0x68AADD50)
 I (.\freertos\inc\list.h)(0x68AADD50)
-F (.\HardWare\MyI2C.c)(0x68B060B9)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\myi2c.o --omf_browse .\objects\myi2c.crf --depend .\objects\myi2c.d)
+F (.\HardWare\MyI2C.c)(0x68B060D9)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\myi2c.o --omf_browse .\objects\myi2c.crf --depend .\objects\myi2c.d)
 I (HardWare\MyI2C.h)(0x68AF0A6C)
 I (.\Start\stm32f10x.h)(0x68AADD50)
 I (.\Start\core_cm3.h)(0x68AADD50)
@@ -1421,8 +1424,8 @@ I (HardWare\DMA.h)(0x68AADD50)
 F (.\MyTask\KeyTask.c)(0x68AADD50)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\keytask.o --omf_browse .\objects\keytask.crf --depend .\objects\keytask.d)
 F (.\MyTask\KeyTask.h)(0x68AADD50)()
 F (.\MyTask\DHT11Task.c)(0x68AEFFE6)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\dht11task.o --omf_browse .\objects\dht11task.crf --depend .\objects\dht11task.d)
-F (.\MyTask\MyTask.c)(0x68B020DD)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\mytask.o --omf_browse .\objects\mytask.crf --depend .\objects\mytask.d)
-I (MyTask\MyTask.h)(0x68AD634F)
+F (.\MyTask\MyTask.c)(0x68B19F30)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\mytask.o --omf_browse .\objects\mytask.crf --depend .\objects\mytask.d)
+I (MyTask\MyTask.h)(0x68B19E4D)
 I (.\Start\stm32f10x.h)(0x68AADD50)
 I (.\Start\core_cm3.h)(0x68AADD50)
 I (E:\stm32\mdk\ARM\ARMCC\include\stdint.h)(0x588B8344)
@@ -1466,9 +1469,13 @@ I (.\freertos\inc\semphr.h)(0x68AADD50)
 I (MyTask\DHT11Task.h)(0x68AADD50)
 I (.\HardWare\DHT11.h)(0x68AEE88C)
 I (.\HardWare\delay.h)(0x68AEBCE6)
-I (.\HardWare\USART1.h)(0x68AADD50)
+I (.\HardWare\USART1.h)(0x68B15777)
 I (.\HardWare\BH1750.h)(0x68AADD50)
 I (.\HardWare\MyI2C.h)(0x68AF0A6C)
+I (.\HardWare\INA219.h)(0x68B05AF3)
+I (.\HardWare\RGB.h)(0x68AADD50)
+I (.\HardWare\DMA.c)(0x68AADD50)
+I (.\HardWare\DMA.h)(0x68AADD50)
 F (.\MyTask\MyQueue.c)(0x68AADD50)(--c99 -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\Library -I .\Start -I .\User -I .\freertos -I .\freertos\port -I .\freertos\inc -I .\freertos\src -I .\HardWare -I .\MyTask-I.\RTE\_Target_1-IE:\stm32\mdk\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IE:\stm32\mdk\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o .\objects\myqueue.o --omf_browse .\objects\myqueue.crf --depend .\objects\myqueue.d)
 I (MyTask\MyQueue.h)(0x68AADD50)
 I (.\Start\stm32f10x.h)(0x68AADD50)
